@@ -30,8 +30,8 @@ The framework uses a fixed thread pool and preserves input order when collecting
 The implementation follows these invariants:
 
 1. Each input call is evaluated independently.
-2. A violation must retain its originating call ID and category.
-3. Required consent must be present when consent is required.
+2. Every violation retains its originating call ID and category.
+3. The `consentGiven` field must be true when consent is required.
 4. Required escalation must be performed.
 5. Sequential and concurrent evaluation must produce equivalent violation details.
 6. Missing transcript text must not cause the safety engine to fail.
@@ -46,7 +46,7 @@ A synthetic dataset of 100,000 calls was evaluated on the development machine.
 |---|---:|---:|
 | Average processing time | 176.71 ms | 53.56 ms |
 
-The average measured speedup was approximately 3.30x across three runs. All three runs verified identical sequential and concurrent violation details. The dataset produced 55,131 violations.
+The average measured speedup was approximately **3.30x** across three runs. All three runs verified identical sequential and concurrent violation details. The dataset produced 55,131 violations.
 
 These measurements represent in-process synthetic rule evaluation, not production voice-agent throughput. Results depend on hardware, JVM behaviour, and workload characteristics.
 
@@ -67,4 +67,3 @@ AI assistance was used to support code drafting, debugging, test design, and doc
 During development, an initial benchmark comparison used Java List equality on Violation objects. The comparison failed because the class did not define value-based equality. The benchmark was corrected to compare call ID, category, severity, and evidence instead. The corrected benchmark passed verification.
 
 All reported benchmark measurements were obtained by executing the application locally.
-
