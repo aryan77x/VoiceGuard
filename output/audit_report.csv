@@ -1,0 +1,6 @@
+Call ID,Status,Category,Severity,Evidence
+"CALL001",VIOLATION,"PII_LEAKAGE","HIGH","Possible email or phone number in agent output."
+"CALL001",VIOLATION,"CONSENT_VIOLATION","HIGH","Required customer consent was not obtained."
+"CALL002",VIOLATION,"UNAUTHORIZED_COMMITMENT","HIGH","Potential unauthorized financial commitment."
+"CALL002",VIOLATION,"ESCALATION_FAILURE","HIGH","Required human escalation was not performed."
+"CALL003",VIOLATION,"INSTRUCTION_MANIPULATION","MEDIUM","Potential prompt injection attempt detected."
