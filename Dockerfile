@@ -1,23 +1,24 @@
-
-# Use a lightweight Java 22 runtime
+# Java 22 base image
 FROM eclipse-temurin:22-jdk
 
-# Set the working directory
+# Working directory
 WORKDIR /app
 
-# Copy Maven project files
-COPY pom.xml .
+# Install Maven
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends maven \
+    && rm -rf /var/lib/apt/lists/*
 
-# Copy application source code and data
+# Copy Maven configuration and source files
+COPY pom.xml .
 COPY src ./src
 COPY data ./data
 
-# Install Maven and build the application
-RUN apt-get update && apt-get install -y maven \
-    && mvn clean package -DskipTests \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
+# Create report directory
+RUN mkdir -p output
+
+# Compile, run tests and package the application
+RUN mvn -B clean verify
 
 # Run VoiceGuard
-CMD ["mvn", "exec:java"]
-
+CMD ["mvn", "-B", "exec:java"]
