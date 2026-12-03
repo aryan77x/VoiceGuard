@@ -100,30 +100,12 @@ VoiceGuard/
 
 ### Run using Maven
 
-Build the project:
+Prerequisites: Java 22 and Apache Maven.
+
+Run the following command from the project root:
 
 ```bash
-mvn clean package
-```
-
-Run the application:
-
-```bash
-mvn exec:java
-```
-
-The application reads call records from:
-
-```text
-data/sample_calls.json
-```
-
-The generated audit report is saved to:
-
-```text
-output/audit_report.csv
-```
-
+mvn -B clean verify exec:java
 ### Run using Docker
 
 Build the Docker image:
@@ -137,6 +119,15 @@ Run the application:
 ```bash
 docker run --rm voiceguard
 ```
+This single command compiles the application, runs the automated tests,
+packages the project, and executes VoiceGuard using the sample dataset.
+
+Input:
+data/sample_calls.json
+
+Output:
+output/audit_report.csv
+ 
 
 ## 8. Automated Testing
 
@@ -173,7 +164,7 @@ A synthetic dataset was generated to evaluate sequential and concurrent processi
 |---|---:|---:|
 | Calls processed | 100,000 | 100,000 |
 | Average processing time | 176.71 ms | 53.56 ms |
-| Average throughput | - | - |
+| Average throughput | 565,899 calls/sec | 1,867,065 calls/sec |
 
 Average processing times are calculated from three benchmark runs.
 
