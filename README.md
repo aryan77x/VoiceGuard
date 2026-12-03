@@ -1,6 +1,6 @@
 
 # VoiceGuard
-### AI Voice Agent Safety & Invariant Verification Framework
+## AI Voice Agent Safety & Invariant Verification Framework
 
 VoiceGuard is a Java-based safety auditing framework designed to evaluate autonomous voice-agent conversations against a set of predefined safety rules.
 
@@ -43,13 +43,14 @@ VoiceGuard addresses this problem by providing a rule-based validation layer tha
 
 VoiceGuard follows a modular architecture.
 
-1. **CallDataLoader:** Loads structured call records from JSON.
-2. **CallRecord:** Represents customer and agent transcripts and call metadata.
-3. **SafetyEngine:** Evaluates each call against predefined safety rules.
-4. **Violation:** Stores violation details, severity, evidence, and call ID.
-5. **ConcurrentProcessor:** Processes call records in batches using a fixed thread pool.
-6. **ReportGenerator:** Generates a CSV audit report.
-7. **VoiceGuard:** Coordinates the complete auditing workflow.
+- **CallDataLoader:** Loads structured call records from JSON.
+- **CallRecord:** Represents customer and agent transcripts and call metadata.
+- **SafetyEngine:** Evaluates each call against predefined safety rules.
+- **Violation:** Stores violation details, severity, evidence, and call ID.
+- **ConcurrentProcessor:** Processes call records using a fixed thread pool and batched tasks.
+- **ReportGenerator:** Generates a CSV audit report.
+- **VoiceGuard:** Coordinates the complete auditing workflow.
+- **BenchmarkRunner:** Compares sequential and concurrent processing performance.
 
 ## 5. Technology Stack
 
@@ -71,22 +72,22 @@ VoiceGuard/
 │   └── audit_report.csv
 ├── src/
 │   ├── main/
-│   │   └── java/
-│   │       └── com/voiceguard/
-│   │           ├── VoiceGuard.java
-│   │           ├── CallRecord.java
-│   │           ├── CallDataLoader.java
-│   │           ├── SafetyEngine.java
-│   │           ├── Violation.java
-│   │           ├── ConcurrentProcessor.java
-│   │           ├── ReportGenerator.java
-│   │           └── BenchmarkRunner.java
+│   │   └── java/com/voiceguard/
+│   │       ├── VoiceGuard.java
+│   │       ├── CallRecord.java
+│   │       ├── CallDataLoader.java
+│   │       ├── SafetyEngine.java
+│   │       ├── Violation.java
+│   │       ├── ConcurrentProcessor.java
+│   │       ├── ReportGenerator.java
+│   │       └── BenchmarkRunner.java
 │   └── test/
-│       └── java/
-│           └── com/voiceguard/
-│               └── SafetyEngineTest.java
+│       └── java/com/voiceguard/
+│           └── SafetyEngineTest.java
+├── .gitignore
 ├── Dockerfile
 ├── README.md
+├── SUBMISSION.md
 └── pom.xml
 ```
 
@@ -100,12 +101,24 @@ VoiceGuard/
 
 ### Run using Maven
 
-Prerequisites: Java 22 and Apache Maven.
-
-Run the following command from the project root:
+From the project root, execute:
 
 ```bash
 mvn -B clean verify exec:java
+```
+
+This command compiles the application, runs automated tests, packages the project, and executes VoiceGuard using the sample dataset.
+
+**Input:** `data/sample_calls.json`
+
+**Output:** `output/audit_report.csv`
+
+### Run tests separately
+
+```bash
+mvn test
+```
+
 ### Run using Docker
 
 Build the Docker image:
@@ -114,20 +127,19 @@ Build the Docker image:
 docker build -t voiceguard .
 ```
 
-Run the application:
+Run the application on Linux or macOS:
 
 ```bash
-docker run --rm voiceguard
+docker run --rm -v "$(pwd)/output:/app/output" voiceguard
 ```
-This single command compiles the application, runs the automated tests,
-packages the project, and executes VoiceGuard using the sample dataset.
 
-Input:
-data/sample_calls.json
+Run the application using Windows PowerShell:
 
-Output:
-output/audit_report.csv
- 
+```powershell
+docker run --rm -v "${PWD}/output:/app/output" voiceguard
+```
+
+The output directory is mounted so that the generated CSV report remains accessible on the host machine.
 
 ## 8. Automated Testing
 
@@ -146,13 +158,13 @@ The test suite covers:
 - Null transcript handling.
 - Concurrent and sequential result consistency.
 
-Run tests using:
+**Current test result:** 10 tests passed, 0 failures, 0 errors.
+
+Run the complete verification process using:
 
 ```bash
-mvn test
+mvn -B clean verify
 ```
-
-**Current test result:** 10 tests passed.
 
 ## 9. Performance Benchmark
 
@@ -199,4 +211,3 @@ All three benchmark runs verified that sequential and concurrent processing prod
 ## 12. Project Objective
 
 VoiceGuard demonstrates how deterministic safety rules, automated testing, concurrent execution, and audit reporting can be combined into a modular framework for evaluating autonomous voice-agent interactions.
-
